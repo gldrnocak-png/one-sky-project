@@ -1,9 +1,9 @@
-const CACHE_NAME = 'one-sky-v9';
+const CACHE_NAME = 'one-sky-v10';
 const CORE_ASSETS = [
   './',
   './index.html',
   './styles.css',
-  './app.js?v=12',
+  './app.js?v=13',
   './project-logo.png',
   './icon-192.png',
   './icon-512.png',
