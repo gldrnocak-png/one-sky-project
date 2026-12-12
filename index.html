@@ -224,22 +224,56 @@
   </div>
 </section>
 
-    <section id="final" class="view">
-      <div class="card">
-        <h2>🚀 6-6-6 International Challenge</h2>
-        <p>6 June • 6 colours • 6 bricks • 6 challenges</p>
-        <ol>
-          <li>Build the Sun.</li>
-          <li>Show rotation.</li>
-          <li>Show the Moon orbiting Earth.</li>
-          <li>Build a Full Moon.</li>
-          <li>Show Sun–Earth–Moon size order.</li>
-          <li>Build the future you dream of.</li>
-        </ol>
-        <button id="timerBtn">Start 60-second timer</button>
-        <div id="timer" class="timer">60</div>
-      </div>
-    </section>
+   <section id="final" class="view">
+  <div class="card final-challenge-card">
+
+    <h2>🚀 6-6-6 International Six Bricks Challenge</h2>
+    <p class="final-subtitle">
+      6 June • 6 Colours • 6 Bricks • 6 Challenges
+    </p>
+
+    <div id="challengeProgress">
+      Challenge <strong id="challengeNumber">1</strong> / 6
+    </div>
+
+    <div class="final-progress">
+      <div id="finalProgressBar"></div>
+    </div>
+
+    <div id="challengeBox" class="challenge-box">
+      <div id="challengeIcon" class="challenge-icon">☀️</div>
+      <h3 id="challengeTitle">Build the Sun</h3>
+      <p id="challengeInstruction">
+        Use your Six Bricks to build a model of the Sun.
+      </p>
+    </div>
+
+    <div class="timer-area">
+      <div id="timer" class="timer">60</div>
+      <button id="timerBtn">▶ Start 60-Second Timer</button>
+    </div>
+
+    <div class="final-buttons">
+      <button id="completeChallengeBtn">
+        ✅ Complete Challenge
+      </button>
+
+      <button id="restartFinalBtn">
+        🔄 Restart Challenge
+      </button>
+    </div>
+
+    <div id="finalCelebration" class="final-celebration" style="display:none;">
+      <h2>🎉 Congratulations!</h2>
+      <p>
+        You completed the
+        <strong>6-6-6 International Six Bricks Challenge!</strong>
+      </p>
+      <p>🌍 Same Six Bricks, Endless Science! 🧱</p>
+    </div>
+
+  </div>
+</section>
 
     <section id="gallery" class="view">
       <div class="card">
