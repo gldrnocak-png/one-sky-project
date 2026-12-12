@@ -674,6 +674,97 @@ loadTeamEntries();
     },1000);
   });
 });
+const finalChallenges = [
+  {
+    icon: "☀️",
+    title: "Build the Sun",
+    instruction: "Use your Six Bricks to build a model of the Sun."
+  },
+  {
+    icon: "🌍",
+    title: "Show the Earth’s Rotation",
+    instruction: "Use your Six Bricks to show how the Earth rotates on its axis."
+  },
+  {
+    icon: "🌙",
+    title: "Show the Moon Orbiting the Earth",
+    instruction: "Build the Earth and Moon and show the Moon moving around the Earth."
+  },
+  {
+    icon: "🌕",
+    title: "Build a Full Moon",
+    instruction: "Use your Six Bricks to create a model showing a Full Moon."
+  },
+  {
+    icon: "☀️🌍🌙",
+    title: "Put Sun–Earth–Moon in Size Order",
+    instruction: "Build the Sun, Earth and Moon and arrange them from largest to smallest."
+  },
+  {
+    icon: "🌈",
+    title: "Build the Future You Dream Of",
+    instruction: "Use your Six Bricks to build something that represents the future you dream of."
+  }
+];
 
+let currentFinalChallenge = 0;
+
+const challengeNumber = document.getElementById("challengeNumber");
+const challengeIcon = document.getElementById("challengeIcon");
+const challengeTitle = document.getElementById("challengeTitle");
+const challengeInstruction = document.getElementById("challengeInstruction");
+const finalProgressBar = document.getElementById("finalProgressBar");
+const completeChallengeBtn = document.getElementById("completeChallengeBtn");
+const restartFinalBtn = document.getElementById("restartFinalBtn");
+const finalCelebration = document.getElementById("finalCelebration");
+const challengeBox = document.getElementById("challengeBox");
+
+function showFinalChallenge() {
+  const challenge = finalChallenges[currentFinalChallenge];
+
+  challengeNumber.textContent = currentFinalChallenge + 1;
+  challengeIcon.textContent = challenge.icon;
+  challengeTitle.textContent = challenge.title;
+  challengeInstruction.textContent = challenge.instruction;
+
+  finalProgressBar.style.width =
+    ((currentFinalChallenge + 1) / finalChallenges.length) * 100 + "%";
+
+  challengeBox.style.display = "block";
+  finalCelebration.style.display = "none";
+
+  completeChallengeBtn.textContent =
+    currentFinalChallenge === finalChallenges.length - 1
+      ? "🏆 Finish Challenge"
+      : "✅ Complete Challenge";
+}
+
+completeChallengeBtn?.addEventListener("click", () => {
+  if (currentFinalChallenge < finalChallenges.length - 1) {
+    currentFinalChallenge++;
+    showFinalChallenge();
+
+    if (typeof resetTimer === "function") {
+      resetTimer();
+    }
+  } else {
+    challengeBox.style.display = "none";
+    completeChallengeBtn.style.display = "none";
+    finalCelebration.style.display = "block";
+    finalProgressBar.style.width = "100%";
+  }
+});
+
+restartFinalBtn?.addEventListener("click", () => {
+  currentFinalChallenge = 0;
+  completeChallengeBtn.style.display = "inline-block";
+  showFinalChallenge();
+
+  if (typeof resetTimer === "function") {
+    resetTimer();
+  }
+});
+
+showFinalChallenge();
 
    
