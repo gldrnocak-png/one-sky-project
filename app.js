@@ -676,25 +676,4 @@ loadTeamEntries();
 });
 
 
-    document.getElementById("teamSelect").value = "";
-    document.getElementById("studentName").value = "";
-    document.getElementById("studentSchool").value = "";
-    document.getElementById("studentCountry").value = "";
-    document.getElementById("teamMessage").value = "";
-    selectedBrickColour = "";
-    selectedColourText.textContent = "Selected colour: None";
-    brickButtons.forEach(b => b.classList.remove("active"));
-  });
-}
-
-if (clearBoardBtn) {
-  clearBoardBtn.addEventListener("click", () => {
-    const confirmDelete = confirm("Are you sure you want to clear all team board entries?");
-    if (confirmDelete) {
-      localStorage.removeItem("teamSpaceEntries");
-      renderBoards();
-    }
-  });
-}
-
-renderBoards();
+   
