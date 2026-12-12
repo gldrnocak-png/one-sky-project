@@ -768,46 +768,54 @@ restartFinalBtn?.addEventListener("click", () => {
 showFinalChallenge();
 const galleryButtons = document.querySelectorAll(".gallery-category");
 const galleryContent = document.getElementById("galleryContent");
+const GALLERY_API = TEAM_SPACE_API + "?type=gallery";
 
-const galleryMessages = {
-  "build-yourself": `
-    <h3>🧱 Build Yourself</h3>
-    <p>Student introductions and Six Bricks self-expression activities will be displayed here.</p>
-  `,
-  "logos": `
-    <h3>🎨 Project Logos</h3>
-    <p>Student logo designs and selected project logo candidates will be displayed here.</p>
-  `,
-  "schools": `
-    <h3>🏫 My School in Six Bricks</h3>
-    <p>Models, school cards and partner school presentations will be displayed here.</p>
-  `,
-  "sun": `
-    <h3>☀️ Sunny Science</h3>
-    <p>Sun activities, models and science challenges will be displayed here.</p>
-  `,
-  "safe-internet": `
-    <h3>🛡️ Safe Internet</h3>
-    <p>Safe Internet activities and student products will be displayed here.</p>
-  `,
-  "moon": `
-    <h3>🌙 Mission Moon</h3>
-    <p>Moon phases, Moon models and Mission Moon activities will be displayed here.</p>
-  `,
-  "teams": `
-    <h3>🌍 International Team Works</h3>
-    <p>Collaborative products created by our international teams will be displayed here.</p>
-  `,
-  "final": `
-    <h3>🚀 6-6-6 Final Challenge</h3>
-    <p>Photos and products from our final Six Bricks challenge will be displayed here.</p>
-  `
-};
+let galleryData = [];
+
+async function loadGalleryData() {
+  try {
+    const response = await fetch(GALLERY_API);
+    galleryData = await response.json();
+  } catch (error) {
+    console.error("Gallery data could not be loaded:", error);
+    galleryData = [];
+  }
+}
+
+function showGalleryCategory(category) {
+  const items = galleryData.filter(item => item.category === category);
+
+  if (!items.length) {
+    galleryContent.innerHTML = `
+      <p>No gallery items have been added to this category yet. ✨</p>
+    `;
+    return;
+  }
+
+  galleryContent.innerHTML = items.map(item => `
+    <div class="gallery-item">
+
+      ${item.imageUrl ? `
+        <img src="${item.imageUrl}" alt="${item.title || "Project work"}">
+      ` : ""}
+
+      <h3>${item.title || "Project Work"}</h3>
+
+      <p>
+        <strong>${item.school || ""}</strong>
+        ${item.country ? " • " + item.country : ""}
+      </p>
+
+      <p>${item.description || ""}</p>
+
+    </div>
+  `).join("");
+}
 
 galleryButtons.forEach(button => {
   button.addEventListener("click", () => {
-    const category = button.dataset.gallery;
-    galleryContent.innerHTML = galleryMessages[category];
+    showGalleryCategory(button.dataset.gallery);
   });
 });
-   
+
+loadGalleryData();
