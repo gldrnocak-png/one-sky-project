@@ -768,7 +768,7 @@ restartFinalBtn?.addEventListener("click", () => {
 showFinalChallenge();
 const galleryButtons = document.querySelectorAll(".gallery-category");
 const galleryContent = document.getElementById("galleryContent");
-const GALLERY_API = TEAM_SPACE_API + "?type=gallery";
+const GALLERY_API = "https://script.google.com/macros/s/AKfycbzBzuvYGmZFEU_XKsRqduqpZYpvFT3g1PZOsugczscCxzM8qm5FnuJomTiHDHrnuACY/exec?type=gallery";
 
 let galleryData = [];
 
