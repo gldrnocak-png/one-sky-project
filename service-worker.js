@@ -1,4 +1,4 @@
-const CACHE_NAME = 'one-sky-v11';
+const CACHE_NAME = 'one-sky-v12';
 const CORE_ASSETS = [
   './',
   './index.html',
