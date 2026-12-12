@@ -524,7 +524,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // TEAM SPACE
- const TEAM_SPACE_API = "https://script.google.com/macros/s/AKfycbwxvjm86uWf5-uW-AKuXxo_PvHMI0Bd5_677fgCOf9nWutqfcwdyVoTYF_3qrBlSXhK/exec";
+ const TEAM_SPACE_API = "https://script.google.com/macros/s/AKfycbzBzuvYGmZFEU_XKsRqduqpZYpvFT3g1PZOsugczscCxzM8qm5FnuJomTiHDHrnuACY/exec";
 let selectedBrickColour = "";
 
 const colourMap = {
