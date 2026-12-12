@@ -772,14 +772,18 @@ const GALLERY_API = "https://script.google.com/macros/s/AKfycbzBzuvYGmZFEU_XKsRq
 
 let galleryData = [];
 
-async function loadGalleryData() {
-  try {
-    const response = await fetch(GALLERY_API);
-    galleryData = await response.json();
-  } catch (error) {
-    console.error("Gallery data could not be loaded:", error);
-    galleryData = [];
-  }
+function galleryCallback(data) {
+  galleryData = data || [];
+}
+
+function loadGalleryData() {
+  const oldScript = document.getElementById("galleryJsonpScript");
+  if (oldScript) oldScript.remove();
+
+  const script = document.createElement("script");
+  script.id = "galleryJsonpScript";
+  script.src = GALLERY_API + "&callback=galleryCallback";
+  document.body.appendChild(script);
 }
 
 function showGalleryCategory(category) {
