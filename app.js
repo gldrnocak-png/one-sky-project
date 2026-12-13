@@ -818,8 +818,19 @@ function showGalleryCategory(category) {
 
 galleryButtons.forEach(button => {
   button.addEventListener("click", () => {
-    showGalleryCategory(button.dataset.gallery);
+    const category = button.dataset.gallery;
+
+    window.pendingGalleryCategory = category;
+    loadGalleryData();
   });
 });
 
 loadGalleryData();
+function galleryCallback(data) {
+  galleryData = data || [];
+
+  if (window.pendingGalleryCategory) {
+    showGalleryCategory(window.pendingGalleryCategory);
+    window.pendingGalleryCategory = null;
+  }
+}
